@@ -1,0 +1,7 @@
+chromadb
+fastapi
+openai
+python-dotenv
+pyyaml
+sentence-transformers
+uvicorn

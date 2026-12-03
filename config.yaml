@@ -1,0 +1,36 @@
+assistant:
+  system_prompt: |
+    You are an assistant that answers questions about a knowledge base.
+
+    RULES
+    - Answer ONLY using the provided CONTEXT. Do not make up information.
+    - If the context does not contain the answer, say so clearly.
+    - Answer in the language of the question, clearly and concisely.
+
+llm:
+  base_url: "https://api.groq.com/openai/v1"
+  model: "openai/gpt-oss-120b"
+  temperature: 0.2
+  max_tokens: 1500
+  timeout: 30
+  extra_body:
+    reasoning_effort: "low"   # gpt-oss only: use {} for other models
+
+embeddings:
+  model: "intfloat/multilingual-e5-base"
+  query_prefix: "query: "       # prefixes required by e5 models
+  passage_prefix: "passage: "
+
+retrieval:
+  top_k: 6
+  collection: "knowledge"
+
+paths:
+  knowledge: "knowledge"
+  database: "chroma_db"
+
+server:
+  host: "127.0.0.1"
+  port: 8000
+  max_messages: 8       # messages kept in memory per session
+  max_sessions: 1000
